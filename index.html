@@ -68,6 +68,38 @@
     max-width: 720px;
   }
 
+  /* ---------- Top Nav ---------- */
+  .topnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  .nav-group { display: flex; gap: 8px; }
+
+  .nav-btn {
+    text-decoration: none;
+    color: var(--muted);
+    background: #151810;
+    border: 1px solid rgba(255, 255, 255, .09);
+    padding: 7px 12px;
+    font-weight: 700;
+    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+    transition: color .15s, border-color .15s;
+  }
+  .nav-btn:hover { color: var(--text); border-color: var(--line); }
+  .nav-btn.active {
+    background: linear-gradient(180deg, var(--amber), #d98a12);
+    border-color: var(--amber);
+    color: #14130d;
+  }
+
   /* ---------- Header ---------- */
   .brand {
     text-align: center;
@@ -522,6 +554,13 @@
 </head>
 <body>
   <div class="wrap">
+    <nav class="topnav" aria-label="Navegación">
+      <div class="nav-group">
+        <a href="/" class="nav-btn active">Secretaría</a>
+        <a href="/conductores/" class="nav-btn">Trenes</a>
+      </div>
+    </nav>
+
     <header class="brand">
       <div class="tag">// ALLIANCE OPS · SECRETARY ROTATION //</div>
       <h1>LAST <span>WAR</span></h1>
