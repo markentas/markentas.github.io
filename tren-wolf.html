@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last War — Conductores de Trenes | Rotación Semanal [W0lF]</title>
+<meta name="description" content="Cronograma semanal de conductores de trenes de la alianza [W0lF] en Last War. Servidor UTC−2.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mialacan.com/conductores/">
+<meta name="theme-color" content="#0a0b09">
+<meta name="author" content="Mialacan">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0b09'/%3E%3Crect x='4' y='4' width='56' height='56' rx='8' fill='none' stroke='%23f5a623' stroke-width='3'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='27' font-weight='900' text-anchor='middle' fill='%23f5a623'%3ELW%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0a0b09;
+    --panel: #14170f;
+    --panel-2: #0d0f0a;
+    --line: rgba(245, 166, 35, .22);
+    --amber: #f5a623;
+    --amber-2: #ffcc66;
+    --text: #eae5d7;
+    --muted: #8d8a7a;
+    --ok: #7ee081;
+    --ok-bg: rgba(126, 224, 129, .12);
+    --pend-bg: rgba(245, 166, 35, .12);
+    --warn: #ff9b7a;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 500px at 50% -12%, rgba(245, 166, 35, .10), transparent 65%),
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, .018) 0 2px, transparent 2px 14px),
+      var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    padding: 30px 18px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(45deg, var(--amber) 0 14px, #15150f 14px 28px);
+    opacity: .85;
+    z-index: 10;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 960px;
+  }
+
+  /* ---------- Top Nav ---------- */
+  .topnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  .nav-group { display: flex; gap: 8px; }
+
+  .nav-btn {
+    text-decoration: none;
+    color: var(--muted);
+    background: #151810;
+    border: 1px solid rgba(255, 255, 255, .09);
+    padding: 7px 12px;
+    font-weight: 700;
+    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+    transition: color .15s, border-color .15s;
+  }
+  .nav-btn:hover { color: var(--text); border-color: var(--line); }
+  .nav-btn.active {
+    background: linear-gradient(180deg, var(--amber), #d98a12);
+    border-color: var(--amber);
+    color: #14130d;
+  }
+
+  .sync-badge { color: var(--muted); font-size: 9px; }
+
+  /* ---------- Header ---------- */
+  .brand {
+    text-align: center;
+    margin: 6px 0 22px;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .30em;
+    color: var(--amber);
+    opacity: .85;
+  }
+
+  h1 {
+    margin: 8px 0 2px;
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Black", sans-serif;
+    font-size: clamp(44px, 10vw, 76px);
+    line-height: .88;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: #f4ecda;
+    text-shadow: 0 4px 0 #000, 0 0 34px rgba(245, 166, 35, .22);
+  }
+
+  h1 span { color: var(--amber); }
+
+  .brand p {
+    margin: 10px 0 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .36em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ---------- Clocks (idéntico a index.html) ---------- */
+  .clocks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .clock {
+    background: linear-gradient(180deg, rgba(24, 27, 18, .9), rgba(12, 14, 9, .95));
+    border: 1px solid var(--line);
+    padding: 12px 10px;
+    text-align: center;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+
+  .clock .label {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .24em;
+    color: var(--amber);
+    margin-bottom: 5px;
+  }
+
+  .clock .time {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .clock .tz {
+    display: block;
+    margin-top: 4px;
+    font-size: 9px;
+    letter-spacing: .10em;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---------- Card ---------- */
+  .card {
+    background: linear-gradient(180deg, rgba(26, 30, 20, .96), rgba(14, 16, 11, .98));
+    border: 1px solid var(--line);
+    padding: 20px;
+    clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+  }
+
+  .card-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed rgba(245, 166, 35, .25);
+  }
+
+  .kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .kpi {
+    background: var(--panel-2);
+    border: 1px solid rgba(255, 255, 255, .07);
+    padding: 6px 10px;
+    color: var(--muted);
+  }
+  .kpi b { color: var(--text); }
+  .kpi.ok b { color: var(--ok); }
+  .kpi.pend b { color: var(--amber-2); }
+
+  .ghost {
+    appearance: none;
+    padding: 8px 14px;
+    background: transparent;
+    border: 1px solid rgba(245, 166, 35, .45);
+    color: var(--amber);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .ghost:hover { background: rgba(245, 166, 35, .12); }
+
+  /* ---------- Tabla ---------- */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid rgba(255, 255, 255, .06);
+    background: var(--panel-2);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+    font-size: 12px;
+  }
+
+  thead th {
+    background: #151810;
+    color: var(--amber);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    padding: 11px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody td {
+    padding: 11px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, .05);
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(245, 166, 35, .04); }
+
+  tbody tr.today {
+    background: rgba(245, 166, 35, .09);
+  }
+  tbody tr.today td:first-child {
+    border-left: 3px solid var(--amber);
+  }
+
+  .day-name {
+    font-weight: 700;
+    letter-spacing: .10em;
+    color: #f4ecda;
+    white-space: nowrap;
+  }
+
+  .today-pill {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 5px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    background: var(--amber);
+    color: #14130d;
+    vertical-align: middle;
+  }
+
+  .crit {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--amber-2);
+    background: rgba(245, 166, 35, .10);
+    border: 1px solid rgba(245, 166, 35, .25);
+  }
+
+  .driver {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .driver.empty {
+    color: var(--muted);
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 7px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .badge.ok {
+    color: var(--ok);
+    background: var(--ok-bg);
+    border: 1px solid rgba(126, 224, 129, .28);
+  }
+  .badge.pend {
+    color: var(--amber-2);
+    background: var(--pend-bg);
+    border: 1px solid rgba(245, 166, 35, .28);
+  }
+
+  .sep { border-left: 1px solid rgba(245, 166, 35, .16); }
+  .notes { color: var(--muted); font-size: 11px; }
+
+  .status-msg {
+    text-align: center;
+    padding: 26px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .10em;
+  }
+  .status-msg.warn { color: var(--warn); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    width: 100%;
+    max-width: 960px;
+    padding: 18px 4px 42px;
+    text-align: center;
+    font-size: 9px;
+    line-height: 1.9;
+    letter-spacing: .12em;
+    color: #6f6d61;
+    text-transform: uppercase;
+  }
+
+  .visits {
+    margin-top: 12px;
+    font-size: 8px;
+    letter-spacing: .16em;
+    color: #4c4b43;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  .visits[hidden] { display: none; }
+  .visits b { font-weight: 700; color: #75725f; }
+  .visits span + span::before { content: "·"; margin: 0 7px; opacity: .55; }
+
+  @media (max-width: 560px) {
+    .card { padding: 14px; }
+    .clock .time { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav" aria-label="Navegación">
+      <div class="nav-group">
+        <a href="/" class="nav-btn">Secretaría</a>
+        <a href="/conductores/" class="nav-btn active">Conductores</a>
+      </div>
+      <span class="sync-badge" id="syncStamp">Sincronizando…</span>
+    </nav>
+
+    <header class="brand">
+      <div class="tag">// ALLIANCE OPS · TRAIN ROTATION [W0lF] //</div>
+      <h1>LAST <span>WAR</span></h1>
+      <p>Rotación de Conductores</p>
+    </header>
+
+    <section class="clocks" aria-label="Relojes">
+      <div class="clock">
+        <span class="label">HORA SERVIDOR</span>
+        <span class="time" id="serverClock">--:--:--</span>
+        <span class="tz">UTC−2 · reinicio 00:00</span>
+      </div>
+      <div class="clock">
+        <span class="label">TU HORA</span>
+        <span class="time" id="localClock">--:--:--</span>
+        <span class="tz" id="localTz">detectando…</span>
+      </div>
+    </section>
+
+    <main class="card">
+      <div class="card-bar">
+        <div class="kpis">
+          <div class="kpi">Turnos: <b>14</b></div>
+          <div class="kpi ok">Confirmados: <b id="kpiOk">-</b></div>
+          <div class="kpi pend">Pendientes: <b id="kpiPend">-</b></div>
+        </div>
+        <button type="button" class="ghost" id="refreshBtn">ACTUALIZAR</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr id="theadRow">
+              <th>Día</th>
+              <th>Criterio 12:00</th>
+              <th>Conductor 13:00</th>
+              <th>Estado 13:00</th>
+              <th class="sep">Criterio 22:00</th>
+              <th>Conductor 19:00</th>
+              <th>Estado 19:00</th>
+              <th class="sep">Notas Operativas</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="8" class="status-msg">Cargando rotación desde Google Sheets…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer>
+      14 turnos semanales · servidor UTC−2 (sin horario de verano)<br>
+      Cronograma sincronizado en vivo desde la planilla operativa de la alianza
+      <div class="visits" id="visits" hidden>
+        <span><b id="visitsToday">—</b> hoy</span>
+        <span><b id="visitsUnique">—</b> únicos</span>
+        <span><b id="visitsTotal">—</b> total</span>
+      </div>
+      <div class="visits" id="visitsNote" hidden>Contador de visitas · no usa cookies</div>
+    </footer>
+  </div>
+
+<script>
+  (function () {
+    "use strict";
+
+    var SHEET_ID = "1mp60QGhmNoVjsruG4WVP-U717m8zj3LrJE8OovYnyXg";
+    var SHEET_NAME = "Rotacion_Semanal";
+    var RANGE = "A7:H14";
+
+    var SERVER_OFFSET_MS = -2 * 60 * 60 * 1000; // servidor = UTC-2 (igual que index.html)
+    var DIAS = ["DOMINGO", "LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO"];
+
+    var el = {
+      serverClock: document.getElementById("serverClock"),
+      localClock: document.getElementById("localClock"),
+      localTz: document.getElementById("localTz"),
+      theadRow: document.getElementById("theadRow"),
+      tbody: document.getElementById("tbody"),
+      kpiOk: document.getElementById("kpiOk"),
+      kpiPend: document.getElementById("kpiPend"),
+      syncStamp: document.getElementById("syncStamp"),
+      refreshBtn: document.getElementById("refreshBtn")
+    };
+
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+    function serverWall(date) {
+      return new Date(date.getTime() + SERVER_OFFSET_MS);
+    }
+
+    function renderClocks() {
+      var now = new Date();
+
+      var s = serverWall(now);
+      el.serverClock.textContent =
+        pad(s.getUTCHours()) + ":" + pad(s.getUTCMinutes()) + ":" + pad(s.getUTCSeconds());
+
+      el.localClock.textContent = now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      });
+    }
+
+    function renderTimezone() {
+      var tz = "Tu zona";
+      try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz;
+      } catch (e) { /* ignore */ }
+
+      var offset = -new Date().getTimezoneOffset(); // minutos al este de UTC
+      var sign = offset >= 0 ? "+" : "−";
+      var abs = Math.abs(offset);
+      var h = Math.floor(abs / 60);
+      var m = abs % 60;
+      var label = "UTC" + sign + h + (m ? ":" + pad(m) : "");
+
+      el.localTz.textContent = tz.replace(/_/g, " ") + " · " + label;
+    }
+
+    function renderDriver(name) {
+      var v = (name || "").trim();
+      return v ? '<span class="driver">' + v + '</span>' : '<span class="driver empty">Sin asignar</span>';
+    }
+
+    function renderBadge(status) {
+      var v = (status || "Pendiente").trim();
+      var ok = /confirmado|enviado/i.test(v);
+      return '<span class="badge ' + (ok ? "ok" : "pend") + '">' + v + '</span>';
+    }
+
+    function loadSheet() {
+      var hoyServer = DIAS[serverWall(new Date()).getUTCDay()];
+      var url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
+        "/gviz/tq?tqx=out:json&sheet=" + encodeURIComponent(SHEET_NAME) + "&range=" + RANGE;
+
+      fetch(url)
+        .then(function (r) { return r.text(); })
+        .then(function (raw) {
+          var json = JSON.parse(raw.substring(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
+          var rows = (json.table && json.table.rows) || [];
+
+          if (!rows.length) return;
+
+          var headerCells = rows[0].c || [];
+          var hText = function (i, fallback) {
+            return (headerCells[i] && headerCells[i].v !== null) ? String(headerCells[i].v) : fallback;
+          };
+
+          el.theadRow.innerHTML =
+            '<th>' + hText(0, "DÍA") + '</th>' +
+            '<th>' + hText(1, "CRITERIO 12:00") + '</th>' +
+            '<th>' + hText(2, "CONDUCTOR 13:00") + '</th>' +
+            '<th>' + hText(3, "ESTADO 13:00") + '</th>' +
+            '<th class="sep">' + hText(4, "CRITERIO 22:00") + '</th>' +
+            '<th>' + hText(5, "CONDUCTOR 19:00") + '</th>' +
+            '<th>' + hText(6, "ESTADO 19:00") + '</th>' +
+            '<th class="sep">' + hText(7, "NOTAS OPERATIVAS") + '</th>';
+
+          var okCount = 0;
+          var pendCount = 0;
+
+          el.tbody.innerHTML = rows.slice(1).map(function (r) {
+            var c = function (i) {
+              return (r.c && r.c[i] && r.c[i].v !== null) ? String(r.c[i].v) : "";
+            };
+
+            var dia   = c(0);
+            var crit1 = c(1);
+            var cond1 = c(2);
+            var est1  = c(3) || "Pendiente";
+            var crit2 = c(4);
+            var cond2 = c(5);
+            var est2  = c(6) || "Pendiente";
+            var notas = c(7);
+
+            if (/confirmado|enviado/i.test(est1)) okCount++; else pendCount++;
+            if (/confirmado|enviado/i.test(est2)) okCount++; else pendCount++;
+
+            var isToday = dia.trim().toUpperCase() === hoyServer;
+
+            return '<tr class="' + (isToday ? "today" : "") + '">' +
+              '<td class="day-name">' + dia + (isToday ? '<span class="today-pill">HOY</span>' : '') + '</td>' +
+              '<td><span class="crit">' + (crit1 || "-") + '</span></td>' +
+              '<td>' + renderDriver(cond1) + '</td>' +
+              '<td>' + renderBadge(est1) + '</td>' +
+              '<td class="sep"><span class="crit">' + (crit2 || "-") + '</span></td>' +
+              '<td>' + renderDriver(cond2) + '</td>' +
+              '<td>' + renderBadge(est2) + '</td>' +
+              '<td class="sep notes">' + (notas || "—") + '</td>' +
+            '</tr>';
+          }).join("");
+
+          el.kpiOk.textContent = okCount;
+          el.kpiPend.textContent = pendCount;
+
+          var nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+          el.syncStamp.textContent = "SYNC OK · " + nowStr;
+        })
+        .catch(function () {
+          el.tbody.innerHTML = '<tr><td colspan="8" class="status-msg warn">No se pudo leer la hoja. Verifica permisos de lectura pública.</td></tr>';
+          el.syncStamp.textContent = "ERROR DE CONEXIÓN";
+        });
+    }
+
+    el.refreshBtn.addEventListener("click", loadSheet);
+
+    renderTimezone();
+    renderClocks();
+    setInterval(renderClocks, 1000);
+    loadSheet();
+  })();
+</script>
+
+<!-- Contador de visitas (Abacus) -->
+<script>
+  (function () {
+    "use strict";
+    var NS = "mialacan.com";
+    var API = "https://abacus.jasoncameron.dev";
+    var SALTA_OFFSET_MS = -3 * 60 * 60 * 1000;
+    var UNIQ_PREFIX = "mialacan.uniq.";
+    var OPT_OUT = "mialacan.nocount";
+    var TIMEOUT_MS = 5000;
+
+    var qs = null;
+    try { qs = new URLSearchParams(location.search); } catch (e) {}
+    var override = qs !== null && qs.get("stats") === "1";
+    var host = location.hostname;
+    if (!override && host !== "mialacan.com" && host !== "www.mialacan.com") return;
+
+    var readOnly = false;
+    try {
+      var flag = qs !== null ? qs.get("nostats") : null;
+      if (flag === "0") localStorage.removeItem(OPT_OUT);
+      else if (flag !== null) localStorage.setItem(OPT_OUT, "1");
+      readOnly = localStorage.getItem(OPT_OUT) === "1";
+    } catch (e) {}
+
+    var box = document.getElementById("visits");
+    var note = document.getElementById("visitsNote");
+    if (!box) return;
+
+    var out = {
+      today: document.getElementById("visitsToday"),
+      unique: document.getElementById("visitsUnique"),
+      total: document.getElementById("visitsTotal")
+    };
+
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+    function dateKeyAt(deltaDays) {
+      var d = new Date(Date.now() + SALTA_OFFSET_MS + (deltaDays || 0) * 24 * 60 * 60 * 1000);
+      return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+    }
+    function request(path) {
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS);
+      return fetch(API + path, { method: "GET", mode: "cors", cache: "no-store", signal: ctrl.signal })
+        .then(function (res) { clearTimeout(timer); return res.status === 404 ? { value: 0 } : res.json(); })
+        .catch(function (err) { clearTimeout(timer); throw err; });
+    }
+    function fmt(v) { return Number(v).toLocaleString("es-AR"); }
+
+    var day = dateKeyAt(0);
+    var seen = false;
+    try { seen = localStorage.getItem(UNIQ_PREFIX + day) === "1"; } catch (e) {}
+
+    Promise.allSettled([
+      readOnly ? request("/get/" + NS + "/visits-day-" + day) : request("/hit/" + NS + "/visits-day-" + day),
+      (seen || readOnly) ? request("/get/" + NS + "/visits-uniq-" + day) : request("/hit/" + NS + "/visits-uniq-" + day),
+      readOnly ? request("/get/" + NS + "/visits-total") : request("/hit/" + NS + "/visits-total")
+    ]).then(function (results) {
+      if (!seen && !readOnly) { try { localStorage.setItem(UNIQ_PREFIX + day, "1"); } catch (e) {} }
+      var keys = ["today", "unique", "total"], ok = 0;
+      results.forEach(function (res, i) {
+        if (res.status === "fulfilled" && res.value && typeof res.value.value === "number") {
+          out[keys[i]].textContent = fmt(res.value.value);
+          ok++;
+        }
+      });
+      if (ok) { box.hidden = false; if (note) note.hidden = false; }
+    });
+  })();
+</script>
+</body>
+</html>
